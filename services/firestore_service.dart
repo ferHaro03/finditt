@@ -8,13 +8,15 @@ class FirestoreService {
 
   Stream<List<ObjetoPerdido>> getObjetos() {
     return _collection
-        .where('eliminado', isEqualTo: false)
+        //.where('eliminado', isEqualTo: false)
         .orderBy('fecha', descending: true)
         .snapshots()
         .map((snapshot) {
-      return snapshot.docs.map((doc) {
+      final lista = snapshot.docs.map((doc) {
         return ObjetoPerdido.fromMap(doc.data() as Map<String, dynamic>, doc.id);
       }).toList();
+
+      return lista.where((objeto) => objeto.eliminado == false).toList();
     });
   }
 

@@ -9,6 +9,8 @@ import 'screens/auth/login_screen.dart';
 import 'package:finditt/services/notification_service.dart';
 import 'package:flutter/foundation.dart';
 import 'screens/admin/admin_shell.dart';
+import 'screens/admin/acceso_denegado_screen.dart';
+import 'screens/auth/admin_login_screen.dart';
 
 
 void main() async {
@@ -39,17 +41,35 @@ class FindITTApp extends StatelessWidget {
             return const Scaffold(body: Center(child: CircularProgressIndicator()));
           }
 
-          // 2. Si hay datos (Usuario logueado) -> Home
+          // 2. ¿Hay usuario conectado?
           if (snapshot.hasData) {
+            final user = snapshot.data!;
+
+            // --- LÓGICA DE SEGURIDAD ---
+
+            // CASO A: Estamos en WEB
             if (kIsWeb) {
-              return const AdminShell();
-            } else {
+              // VERIFICACIÓN DE ADMIN:
+              if (user.email == 'admin@ittepic.edu.mx') {
+                return const AdminShell();
+              } else {
+                return const AccesoDenegadoScreen();
+              }
+            }
+
+            // CASO B: Estamos en MÓVIL
+            else {
+              // Los usuarios normales van al Home del celular
               return const HomeScreen();
             }
           }
 
-          // 3. Si no hay datos (Nadie logueado) -> Login
-          return const LoginScreen();
+          // 3. Nadie logueado -> Login
+          if (kIsWeb) {
+            return const AdminLoginScreen();
+          } else {
+            return const LoginScreen();
+          }
         },
       ),
     );

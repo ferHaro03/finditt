@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:finditt/models/objeto_perdido.dart';
 import 'package:finditt/services/firestore_service.dart';
+import 'package:finditt/widgets/mini_mapa.dart';
 
 class AdminDashboardScreen extends StatelessWidget {
   const AdminDashboardScreen({super.key});
@@ -22,36 +23,40 @@ class AdminDashboardScreen extends StatelessWidget {
           final encontrados = objetos.where((o) => o.tipo == 'hallazgo').length;
           final resueltos = objetos.where((o) => o.estado == 'resuelto').length;
 
-          return Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text("Resumen General", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 20),
-
-                // TARJETAS KPI
-                Wrap(
-                  spacing: 16,
-                  runSpacing: 16,
-                  children: [
-                    _buildKpiCard("Total Activos", total.toString(), Colors.blue),
-                    _buildKpiCard("Perdidos", perdidos.toString(), Colors.orange),
-                    _buildKpiCard("Encontrados", encontrados.toString(), Colors.teal),
-                    _buildKpiCard("Resueltos", resueltos.toString(), Colors.green),
-                  ],
-                ),
-
-                const SizedBox(height: 40),
-                const Text("Acciones Rápidas", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 10),
-                ElevatedButton.icon(
-                  icon: const Icon(Icons.list),
-                  label: const Text("Gestionar Todos los Objetos"),
-                  onPressed: () {
-                  },
-                )
-              ],
+          return SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text("Resumen General", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 20),
+            
+                  // TARJETAS KPI
+                  Wrap(
+                    spacing: 16,
+                    runSpacing: 16,
+                    children: [
+                      _buildKpiCard("Total Activos", total.toString(), Colors.blue),
+                      _buildKpiCard("Perdidos", perdidos.toString(), Colors.orange),
+                      _buildKpiCard("Encontrados", encontrados.toString(), Colors.teal),
+                      _buildKpiCard("Resueltos", resueltos.toString(), Colors.green),
+                    ],
+                  ),
+            
+                  const SizedBox(height: 40),
+            
+                  Text(
+                    "Mapa de Reportes en Tiempo Real",
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 12),
+            
+                  MiniMapaITT(objetos: objetos),
+            
+                  const SizedBox(height: 24),
+                ],
+              ),
             ),
           );
         },

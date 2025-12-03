@@ -207,20 +207,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                         const SizedBox(height: 30),
-                        // --- BOTÓN DE ACCESO ADMIN ---
-                        TextButton.icon(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (_) => const AdminShell()),
-                            );
-                          },
-                          icon: Icon(Icons.admin_panel_settings, color: Colors.grey.shade400),
-                          label: Text(
-                            "Acceso Administrativo",
-                            style: TextStyle(color: Colors.grey.shade500),
-                          ),
-                        ),
                       ],
                     ),
                   ),
