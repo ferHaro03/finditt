@@ -1,0 +1,23 @@
+flutter pub add firebase_core firebase_auth cloud_firestore firebase_storage image_picker intl flutter_map latlong2 geolocator flutter_local_notifications local_auth
+
+firebase_core: El núcleo para conectar la App con Google.
+
+firebase_auth: Para el Login (Correo y gestión de usuarios).
+
+cloud_firestore: La base de datos en tiempo real (Objetos, Chats).
+
+firebase_storage: Para subir y guardar las fotos de los objetos.
+
+image_picker: Para abrir la cámara y la galería.
+
+intl: Para formatear fechas (ej: mostrar la hora del mensaje).
+
+flutter_map: El mapa visual (gratis, estilo OpenStreetMap).
+
+latlong2: Para manejar coordenadas (Latitud y Longitud) en el mapa.
+
+geolocator: Para usar el sensor GPS del celular y obtener tu ubicación.
+
+flutter_local_notifications: Para mostrar alertas en la barra de estado cuando llega un mensaje.
+
+local_auth: Para el inicio de sesión con Huella Digital o FaceID.
